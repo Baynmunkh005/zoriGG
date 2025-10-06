@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section-content padding-y">
+<div class="container">
+
+<h2>My Cart</h2>
+
+{% if items %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Image</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for item in items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>
+                <img src="{% static item.product.image.url %}" alt="{{ item.product.name }}" width="60">
+            </td>
+            <td>{{ item.quantity }}</td>
+            <td>${{ item.product.price }}</td>
+            <td>${{ item.sub_total }}</td>
+            <td>
+                <a href="{% url 'remove_cart' item.product.id %}" class="btn btn-danger btn-sm">-</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<div class="float-right">
+    <h4>Total: ${{ total }}</h4>
+    <a href="{% url 'checkout' %}" class="btn btn-success">Proceed to Checkout</a>
+</div>
+
+{% else %}
+<p>Your cart is empty.</p>
+<a href="{% url 'store_home' %}" class="btn btn-primary">Continue Shopping</a>
+{% endif %}
+
+</div>
+</section>
+{% endblock content %}
